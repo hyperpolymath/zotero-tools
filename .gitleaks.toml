@@ -1,17 +1,15 @@
 # SPDX-License-Identifier: MPL-2.0
 # Repo-local gitleaks baseline. Keeps the default ruleset and adds one
 # value-based allowlist entry (no path exemption, so a real secret in the
-# same file would still be caught).
+# same file would still be caught). The regex is anchored to the whole
+# captured value, so a longer string that merely contains it is not exempt.
 title = "zotero-tools gitleaks config"
 
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Public constants in fogbinder/security/CRYPTOGRAPHY.adoc: RFC 3526 group 14 prime, chacha20poly1305/kyber1024 FFI names"
+description = "FFI function-name string in fogbinder/security/CRYPTOGRAPHY.adoc (public identifier, not a secret)"
 regexes = [
-  '''FFFFFFFF_FFFFFFFF_C90FDAA2_2168C234''',
-  '''chacha20poly1305_encrypt''',
-  '''chacha20poly1305_decrypt''',
-  '''kyber1024_decapsulate''',
+  '''^kyber1024_decapsulate$''',
 ]
