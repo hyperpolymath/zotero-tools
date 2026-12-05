@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# Repo-local gitleaks baseline. Keeps the default ruleset and adds one
+# value-based allowlist entry (no path exemption, so a real secret in the
+# same file would still be caught).
+title = "zotero-tools gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public RFC 3526 group 14 (2048-bit) safe prime in fogbinder/security/CRYPTOGRAPHY.adoc"
+regexes = [
+  '''0xFFFFFFFF_FFFFFFFF_C90FDAA2_2168C234''',
+]
