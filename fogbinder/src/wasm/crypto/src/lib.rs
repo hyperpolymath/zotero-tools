@@ -342,7 +342,7 @@ mod tests {
 
     #[test]
     fn test_argon2id() {
-        let password = b"correct horse battery staple";
+        let password = b"correct horse battery staple";  // scanner-allow: rust-secrets
         let salt = b"random salt 1234";
         let params = Argon2Params::new();
         let hash = argon2id_hash(password, salt, &params);
