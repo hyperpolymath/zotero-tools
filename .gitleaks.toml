@@ -8,9 +8,10 @@ title = "zotero-tools gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Public constants in fogbinder/security/CRYPTOGRAPHY.adoc: RFC 3526 group 14 prime, chacha20poly1305 FFI names"
+description = "Public constants in fogbinder/security/CRYPTOGRAPHY.adoc: RFC 3526 group 14 prime, chacha20poly1305/kyber1024 FFI names"
 regexes = [
   '''FFFFFFFF_FFFFFFFF_C90FDAA2_2168C234''',
   '''chacha20poly1305_encrypt''',
   '''chacha20poly1305_decrypt''',
+  '''kyber1024_decapsulate''',
 ]
